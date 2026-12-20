@@ -1,0 +1,28 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "format": "prettier --write src tests scripts",
+    "validate": "prettier --check src tests scripts && node --check src/site.js && astro build && html-validate dist/index.html && playwright test"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "html-validate": "11.29.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "wrangler": "4.176.0"
+  }
+}
