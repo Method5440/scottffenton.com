@@ -1,0 +1,45 @@
+name: Portfolio review
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Validate portfolio
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run validate
+
+  authorize:
+    name: Manual authorization
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: merge-approval
+    permissions:
+      actions: read
+    steps:
+      # A missing environment can be auto-created without reviewers. Fail closed.
+      - name: Verify explicit owner approval for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e 'any(.[]; .state == "approved" and .user.id == 11576462 and any(.environments[]; .name == "merge-approval"))'
+          echo "Owner authorized $REVISION" >> "$GITHUB_STEP_SUMMARY"

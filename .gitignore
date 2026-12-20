@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Portfolio
+.astro/
+.wrangler/
+.dev.vars*
+test-results/
+playwright-report/
+node_modules/
+dist/
+.env*

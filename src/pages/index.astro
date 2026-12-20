@@ -1,0 +1,219 @@
+---
+import "../styles/site.css";
+import { art } from "../art.js";
+import { Content as About, frontmatter as profile } from "../content/about.md";
+import {
+  Content as Experience,
+  frontmatter as work,
+} from "../content/experience.md";
+import {
+  Content as Contact,
+  frontmatter as contact,
+} from "../content/contact.md";
+import {
+  Content as Intro,
+  frontmatter as projectInfo,
+} from "../content/projects.md";
+import { Content as Racing, frontmatter as racing } from "../content/racing.md";
+import {
+  Content as Physics,
+  frontmatter as physics,
+} from "../content/physics.md";
+import { Content as Making, frontmatter as making } from "../content/making.md";
+import * as Project0 from "../content/projects/dependency-atlas.md";
+import * as Project1 from "../content/projects/jiller.md";
+import * as Project2 from "../content/projects/opticon.md";
+const projects = [Project0, Project1, Project2];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scott Fenton | Systems Engineering</title>
+    <meta
+      name="description"
+      content="Scott Fenton, a New Jersey engineer working on distributed systems, job scheduling, and reliability. Explore projects and interests."
+    />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body id="about">
+    <header class="wrap">
+      <a class="logo" href="#about" aria-label="Scott Fenton home">
+        <svg viewBox="0 0 68 40" fill="currentColor">
+          <path d="M37 2H14L3 13v9h20l-7 7H3L0 37h20l12-12V14H13l4-4h17z" />
+          <path
+            fill="var(--accent)"
+            d="M41 2h27l-4 8H47l-2 6h15l-4 8H42l-5 13h-9z"
+          />
+        </svg>
+      </a>
+      <div class="nav">
+        <nav id="links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#interests">Interests</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="icon" id="theme" aria-label="Toggle dark mode">
+          <svg class="moon" viewBox="0 0 24 24">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+          </svg>
+        </button>
+        <button
+          class="icon"
+          id="menu"
+          aria-label="Navigation"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 8h18M3 16h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <canvas aria-hidden="true"></canvas>
+        <div class="copy">
+          <div class="meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </svg>
+            {profile.location}
+            <i></i>
+            <time></time>
+          </div>
+          <h1>
+            {profile.name}
+            <span>.</span>
+          </h1>
+          <About />
+          <a class="cta" href="#projects">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            View projects
+          </a>
+        </div>
+        <button class="icon" id="pause" aria-label="Pause animation"></button>
+      </section>
+      <section class="block wrap" id="projects">
+        <h2>{projectInfo.title}</h2>
+        <div class="project-note">
+          <Intro />
+        </div>
+        <div class="grid" id="cards">
+          {projects.map(({ Content, frontmatter: p }, i) => (
+            <div>
+              <button
+                class="card"
+                aria-haspopup="dialog"
+                aria-controls={"project-" + i}
+              >
+                <Fragment set:html={art(i)} />
+                <span class="desc">
+                  <span class="row">
+                    <strong>{p.title}</strong>
+                    <b aria-hidden="true">+</b>
+                  </span>
+                  <span class="summary">{p.summary}</span>
+                </span>
+              </button>
+              <dialog id={"project-" + i} aria-labelledby={"heading-" + i}>
+                <form method="dialog">
+                  <button aria-label="Close" class="icon">
+                    ✕
+                  </button>
+                </form>
+                <h2 id={"heading-" + i}>{p.title}</h2>
+                <div class="details">
+                  <Content />
+                  <div class="tags">
+                    {p.tags.map((tag) => (
+                      <span>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </dialog>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section class="block wrap split" id="experience">
+        <h2>Experience</h2>
+        <div class="details">
+          <h3>{work.role}</h3>
+          <Experience />
+          <div class="tags">
+            {work.skills.map((skill) => (
+              <span>{skill}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="block wrap" id="interests">
+        <h2>Outside of work</h2>
+        <div class="grid">
+          <div class="interest">
+            <svg viewBox="0 0 32 32">
+              <path d="M5 30V4m0 1c9-8 14 7 23 0v16c-9 7-14-8-23 0" />
+              <path
+                d="M6 6l5-1v5l-5 1zm5 4 6 2v5l-6-2zm6-3 6 2v5l-6-2zm6 7 4-1v5l-4 1z"
+                fill="currentColor"
+                style="color:var(--accent)"
+                stroke="none"
+              />
+            </svg>
+            <h3>{racing.title}</h3>
+            <Racing />
+          </div>
+          <div class="interest">
+            <svg viewBox="0 0 32 32">
+              <g transform="translate(16 16)">
+                <ellipse rx="15" ry="6" />
+                <ellipse rx="15" ry="6" transform="rotate(60)" />
+                <ellipse rx="15" ry="6" transform="rotate(120)" />
+                <circle r="1.5" />
+              </g>
+            </svg>
+            <h3>{physics.title}</h3>
+            <Physics />
+          </div>
+          <div class="interest">
+            <svg viewBox="0 0 32 32">
+              <path d="m16 2 13 7v14l-13 7-13-7V9zm0 28V16L3 9m13 7 13-7M10 5l13 7v7" />
+            </svg>
+            <h3>{making.title}</h3>
+            <Making />
+          </div>
+        </div>
+      </section>
+      <section class="block wrap split" id="contact">
+        <h2>Contact</h2>
+        <div class="details">
+          <Contact />
+          <a class="email" href={"mailto:" + contact.email}>
+            {contact.email}
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Scott Fenton</span>
+      <a href="#about">Back to top</a>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
